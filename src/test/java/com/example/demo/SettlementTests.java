@@ -9,6 +9,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -30,6 +31,7 @@ class SettlementTests {
     @Autowired StockOrderRepository stockOrders;
 
     @Test
+    @WithMockUser
     void checkoutDecrementsStockAndRecordsOrderHistory() throws Exception {
         var session = new MockHttpSession();
         Integer before = jdbc.queryForObject("SELECT stock_quantity FROM items WHERE id = 1", Integer.class);

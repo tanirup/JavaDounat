@@ -11,6 +11,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.savedrequest.HttpSessionRequestCache;
 
 @Configuration
 public class SecurityConfig {
@@ -31,12 +32,17 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        var requestCache = new HttpSessionRequestCache();
+        requestCache.setRequestMatcher(request -> "GET".equals(request.getMethod())
+                || ("POST".equals(request.getMethod())
+                && request.getRequestURI().equals(request.getContextPath() + "/checkout/complete")));
         return http
-                .authorizeHttpRequests(auth -> auth.requestMatchers("/profile", "/profile/**").authenticated()
+                .requestCache(cache -> cache.requestCache(requestCache))
+                .authorizeHttpRequests(auth -> auth.requestMatchers("/profile", "/profile/**", "/checkout", "/checkout/**").authenticated()
                         .anyRequest().permitAll())
                 .exceptionHandling(errors -> errors.accessDeniedHandler(new CsrfRecoveryHandler()))
                 .formLogin(login -> login.loginPage("/login").usernameParameter("email")
-                        .defaultSuccessUrl("/", true).failureUrl("/login?error").permitAll())
+                        .successHandler(new PurchaseLoginSuccessHandler(requestCache)).failureUrl("/login?error").permitAll())
                 .logout(logout -> logout.logoutSuccessUrl("/login?logout")
                         .invalidateHttpSession(true).deleteCookies("JSESSIONID"))
                 .build();
