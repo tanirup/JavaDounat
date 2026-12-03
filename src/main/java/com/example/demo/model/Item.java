@@ -17,6 +17,7 @@ public class Item {
     private Integer stockQuantity;
     private Integer isRecommended;
     private String imageUrl;
+    private boolean allergenInfoVerified;
 
     public Long getId() { return id; }
     public String getName() { return name; }
@@ -26,4 +27,6 @@ public class Item {
     public Integer getIsRecommended() { return isRecommended; }
     public String getImageUrl() { return imageUrl; }
     public void setStockQuantity(Integer stockQuantity) { this.stockQuantity = stockQuantity; }
+    public boolean isAllergenInfoVerified() { return allergenInfoVerified; }
+    public void setAllergenInfoVerified(boolean allergenInfoVerified) { this.allergenInfoVerified = allergenInfoVerified; }
 }
