@@ -7,13 +7,16 @@ import com.example.demo.model.StockOrderEntry;
 import com.example.demo.repository.ItemRepository;
 import com.example.demo.repository.OrderHistoryRepository;
 import com.example.demo.repository.StockOrderRepository;
+import com.example.demo.service.CartPolicy;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.ArrayList;
@@ -39,6 +42,11 @@ public class HelloController {
         return "index";
     }
 
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
+
     @GetMapping("/items")
     public String itemList(Model model) {
         List<Item> items = itemRepository.findAll();
@@ -54,47 +62,64 @@ public class HelloController {
         return "cart";
     }
 
+    // カートに商品を追加（数量は在庫数かつ1商品あたり最大10個まで：CartPolicyで検証）
     @PostMapping("/cart/add")
     public String addToCart(@RequestParam Long itemId,
                             @RequestParam int quantity,
-                            HttpSession session) {
+                            HttpSession session,
+                            RedirectAttributes redirect) {
         List<CartItem> cart = getOrCreateCart(session);
 
-        itemRepository.findById(itemId).ifPresent(item -> {
-            boolean found = false;
-            for (CartItem ci : cart) {
-                if (ci.getItemId().equals(itemId)) {
-                    ci.setQuantity(ci.getQuantity() + quantity);
-                    found = true;
-                    break;
-                }
+        Item item = itemRepository.findById(itemId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        int limit = CartPolicy.limitFor(item);
+        if (quantity < 1 || quantity > limit || CartPolicy.quantityInCart(cart, itemId) > limit - quantity) {
+            redirect.addFlashAttribute("quantityError", limit == 0 ? "この商品は現在売り切れです。"
+                    : "この商品はカート内の数量を含めて" + limit + "個まで追加できます。");
+            return "redirect:/items/" + itemId;
+        }
+        boolean found = false;
+        for (CartItem ci : cart) {
+            if (ci.getItemId().equals(itemId)) {
+                ci.setQuantity(ci.getQuantity() + quantity);
+                found = true;
+                break;
             }
-            if (!found) {
-                cart.add(new CartItem(
-                        item.getId(),
-                        item.getName(),
-                        item.getPrice(),
-                        item.getImageUrl(),
-                        quantity
-                ));
-            }
-            session.setAttribute(CART_SESSION_KEY, cart);
-        });
+        }
+        if (!found) {
+            cart.add(new CartItem(
+                    item.getId(),
+                    item.getName(),
+                    item.getPrice(),
+                    item.getImageUrl(),
+                    quantity
+            ));
+        }
+        session.setAttribute(CART_SESSION_KEY, cart);
 
+        redirect.addFlashAttribute("cartSuccess", "商品をカートに追加しました。");
         return "redirect:/cart";
     }
 
+    // カート内の商品数量を変更（CartPolicyの範囲内のみ許可）
     @PostMapping("/cart/update")
     public String updateCart(@RequestParam Long itemId,
                              @RequestParam int quantity,
-                             HttpSession session) {
+                             HttpSession session,
+                             RedirectAttributes redirect) {
+        Item product = itemRepository.findById(itemId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (quantity < 1 || quantity > CartPolicy.limitFor(product)) {
+            redirect.addFlashAttribute("cartError", CartPolicy.limitFor(product) == 0
+                    ? "この商品は現在売り切れです。カートから削除してください。"
+                    : "数量は1〜" + CartPolicy.limitFor(product) + "個の範囲で指定してください。");
+            return "redirect:/cart";
+        }
         List<CartItem> cart = getCart(session);
         if (cart != null) {
             for (CartItem ci : cart) {
                 if (ci.getItemId().equals(itemId)) {
-                    if (quantity > 0) {
-                        ci.setQuantity(quantity);
-                    }
+                    ci.setQuantity(quantity);
                     break;
                 }
             }
