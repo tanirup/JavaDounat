@@ -4,14 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>管理者ダッシュボード - DONUT CAFE</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" th:href="@{/hamburger.css(v=6)}">
     <link rel="stylesheet" th:href="@{/donut-cafe.css}">
+    <script th:src="@{/hamburger.js}" src="/hamburger.js" defer></script>
 </head>
 <body>
+    <header th:replace="~{fragments/header :: siteHeader}"></header>
     <div class="wrap">
         <div class="top-title">
             <span>DONUT CAFE ADMIN</span>
             <h1>管理者ダッシュボード</h1>
         </div>
+
+        <div class="notice-success" th:if="${successMessage}" th:text="${successMessage}"></div>
 
         <div class="alert-banner" th:if="${lowStockCount != null and lowStockCount > 0}">
             <strong>在庫アラート：</strong>
@@ -19,6 +25,14 @@
         </div>
 
         <div class="dashboard-cards">
+            <!-- 新商品追加カード -->
+            <a th:href="@{/admin/items/new}" class="nav-card">
+                <div class="nav-card-title">新商品を追加する →</div>
+                <div class="nav-card-desc">
+                    商品名・価格・写真・アレルギー情報を登録します。追加した商品は商品一覧に表示されます。
+                </div>
+            </a>
+
             <!-- 在庫管理・発注カード -->
             <a th:href="@{/admin/inventory}" class="nav-card">
                 <div class="nav-card-title">在庫管理・発注へ進む →</div>

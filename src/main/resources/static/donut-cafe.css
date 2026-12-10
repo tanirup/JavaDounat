@@ -25,6 +25,11 @@ button, input, select, textarea {
     font-family: inherit;
 }
 
+/* 共通ヘッダーを他画面と同じ位置（画面上部・幅いっぱい）にそろえる */
+body > .header {
+    margin: -36px -16px 28px;
+}
+
 /* --- フッター（全画面共通） --- */
 .site-footer {
     flex: none;
@@ -488,4 +493,48 @@ th {
     .btn-pay:hover, .btn-go-checkout:hover, .btn-home:hover, .btn-order:hover, .toolbar-btn:hover {
         transform: none;
     }
+}
+
+.btn-delete {
+    padding: 8px 14px;
+    background-color: #ffffff;
+    color: #c21d3a;
+    border: 1px solid #e5536b;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-delete:hover {
+    background-color: #fff0f2;
+    transform: translateY(-2px);
+}
+
+.btn-delete:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-visibility {
+    padding: 8px 14px;
+    background-color: #4a2c18;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-visibility:hover {
+    background-color: #633c22;
+    transform: translateY(-2px);
+}
+
+.btn-visibility:active {
+    transform: translateY(0) scale(0.98);
 }

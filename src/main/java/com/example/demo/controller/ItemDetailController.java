@@ -26,6 +26,9 @@ public class ItemDetailController {
     @GetMapping("/items/{id}")
     public String detail(@PathVariable Long id, HttpSession session, Model model) {
         var item = items.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (!item.isPubliclyVisible()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
         @SuppressWarnings("unchecked")
         var cart = (List<CartItem>) session.getAttribute("cart");
         int alreadyInCart = CartPolicy.quantityInCart(cart, id);

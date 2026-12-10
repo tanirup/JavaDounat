@@ -4,9 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>注文・発注履歴 - DONUT CAFE</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" th:href="@{/hamburger.css(v=6)}">
     <link rel="stylesheet" th:href="@{/donut-cafe.css}">
+    <script th:src="@{/hamburger.js}" src="/hamburger.js" defer></script>
 </head>
 <body>
+    <header th:replace="~{fragments/header :: siteHeader}"></header>
     <div class="wrap">
         <div class="top-title">
             <span>DONUT CAFE ADMIN</span>

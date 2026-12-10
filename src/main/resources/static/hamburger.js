@@ -43,3 +43,27 @@ document.querySelectorAll('.header').forEach((header) => {
         if (!mobile.matches && active === toggle) nav.querySelector('a')?.focus();
     });
 });
+
+// スクロール方向でヘッダーを出し入れする（下で隠れる / 上で下りてくる）
+document.querySelectorAll('.header').forEach((header) => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+        const y = window.scrollY;
+        if (header.classList.contains('is-menu-open') || y <= 80) {
+            header.classList.remove('header-hidden');
+        } else if (y > lastY + 5) {
+            header.classList.add('header-hidden');
+        } else if (y < lastY - 2) {
+            header.classList.remove('header-hidden');
+        }
+        lastY = y;
+        ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(onScroll);
+            ticking = true;
+        }
+    }, { passive: true });
+});

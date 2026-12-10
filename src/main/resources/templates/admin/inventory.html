@@ -4,9 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>管理者 在庫発注 - DONUT CAFE</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" th:href="@{/hamburger.css(v=6)}">
     <link rel="stylesheet" th:href="@{/donut-cafe.css}">
+    <script th:src="@{/hamburger.js}" src="/hamburger.js" defer></script>
 </head>
 <body>
+    <header th:replace="~{fragments/header :: siteHeader}"></header>
     <div class="wrap">
         <div class="top-title">
             <span>DONUT CAFE ADMIN</span>
@@ -35,7 +39,11 @@
                 <tbody>
                     <tr th:each="item : ${items}"
                         th:classappend="${item.stockQuantity != null and item.stockQuantity <= 10} ? 'row-low-stock' : ''">
-                        <td th:text="${item.name}">ドーナツ</td>
+                        <td>
+                            <span th:text="${item.name}">ドーナツ</span>
+                            <span class="badge-ok" th:if="${item.publiclyVisible}">公開中</span>
+                            <span class="badge-danger" style="background-color:#e8e0d8; color:#6f4e37;" th:unless="${item.publiclyVisible}">非公開</span>
+                        </td>
                         <td class="right">
                             <strong th:text="${item.stockQuantity != null ? item.stockQuantity : 0}">0</strong> 個
                         </td>
@@ -52,6 +60,13 @@
                                 <input type="hidden" name="itemId" th:value="${item.id}">
                                 <input type="number" name="orderQuantity" min="1" max="999" value="0" class="qty-input" required>
                                 <button type="submit" class="btn-order">発注する</button>
+                            </form>
+                            <form th:action="@{/admin/items/{id}/visibility(id=${item.id})}" method="post" style="margin-top:8px;">
+                                <button type="submit" class="btn-visibility" th:text="${item.publiclyVisible} ? '非公開にする' : '公開する'">非公開にする</button>
+                            </form>
+                            <form th:action="@{/admin/items/{id}/delete(id=${item.id})}" method="post"
+                                  onsubmit="return confirm('この商品を削除しますか？商品一覧からも消えます。');" style="margin-top:8px;">
+                                <button type="submit" class="btn-delete">削除</button>
                             </form>
                         </td>
                     </tr>

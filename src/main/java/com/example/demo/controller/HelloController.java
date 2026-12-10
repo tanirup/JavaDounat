@@ -49,7 +49,9 @@ public class HelloController {
 
     @GetMapping("/items")
     public String itemList(Model model) {
-        List<Item> items = itemRepository.findAll();
+        List<Item> items = itemRepository.findAll().stream()
+                .filter(Item::isPubliclyVisible)
+                .toList();
         model.addAttribute("items", items);
         return "items";
     }
@@ -72,6 +74,10 @@ public class HelloController {
 
         Item item = itemRepository.findById(itemId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (!item.isPubliclyVisible()) {
+            redirect.addFlashAttribute("quantityError", "この商品は現在販売していません。");
+            return "redirect:/items";
+        }
         int limit = CartPolicy.limitFor(item);
         if (quantity < 1 || quantity > limit || CartPolicy.quantityInCart(cart, itemId) > limit - quantity) {
             redirect.addFlashAttribute("quantityError", limit == 0 ? "この商品は現在売り切れです。"

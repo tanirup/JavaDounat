@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>管理画面ログイン｜DONUT CAFE</title>
   <link rel="stylesheet" th:href="@{/style.css}">
+  <link rel="stylesheet" th:href="@{/hamburger.css(v=6)}" href="/hamburger.css?v=6">
+  <script th:src="@{/hamburger.js}" src="/hamburger.js" defer></script>
   <style>
     .login-container {
       max-width: 400px;
@@ -46,9 +48,7 @@
 </head>
 <body>
 
-  <header class="header">
-    <h1><a th:href="@{/}" href="/" style="color: inherit; text-decoration: none;">DONUT CAFE 🍩</a> <span style="font-size: 14px; color: #8c7365;">管理者用</span></h1>
-  </header>
+  <header th:replace="~{fragments/header :: siteHeader}"></header>
 
   <main>
     <div class="login-container">

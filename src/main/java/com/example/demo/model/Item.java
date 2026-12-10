@@ -18,6 +18,7 @@ public class Item {
     private Integer isRecommended;
     private String imageUrl;
     private boolean allergenInfoVerified;
+    private Integer isActive;
 
     public Long getId() { return id; }
     public String getName() { return name; }
@@ -27,6 +28,10 @@ public class Item {
     public Integer getIsRecommended() { return isRecommended; }
     public String getImageUrl() { return imageUrl; }
     public void setStockQuantity(Integer stockQuantity) { this.stockQuantity = stockQuantity; }
+    public Integer getIsActive() { return isActive; }
+    public void setIsActive(Integer isActive) { this.isActive = isActive; }
+    /** 顧客側に表示してよい商品か（is_active が 0 のときだけ非公開） */
+    public boolean isPubliclyVisible() { return isActive == null || isActive != 0; }
     public boolean isAllergenInfoVerified() { return allergenInfoVerified; }
     public void setAllergenInfoVerified(boolean allergenInfoVerified) { this.allergenInfoVerified = allergenInfoVerified; }
 }

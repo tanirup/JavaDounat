@@ -46,3 +46,35 @@
     line-height: 1;
 }
 
+
+/* 決済ボタン（旧 donut-cafe.css から移設し、カート画面も共通CSSで統一） */
+.cart-action {
+    margin-top: 20px;
+}
+
+.btn-go-checkout {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #e26d88;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-go-checkout:hover {
+    background: #c94b68;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(74, 44, 24, 0.22);
+}
+
+.btn-go-checkout:active {
+    transform: translateY(0) scale(0.98);
+}
