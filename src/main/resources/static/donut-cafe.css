@@ -3,7 +3,12 @@
 body {
     margin: 0;
     padding: 36px 16px;
-    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Maru Gothic Pro', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    box-sizing: border-box;
     background-color: #fdf5ec;
     color: #4a2c18;
 }
@@ -11,6 +16,28 @@ body {
 .wrap {
     max-width: 760px;
     margin: 0 auto;
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* --- フッター（全画面共通） --- */
+.site-footer {
+    flex: none;
+    text-align: center;
+    padding: 30px 16px;
+    color: #faf6f0;
+    font-size: 13px;
+    margin: 60px -16px -36px;
+    background-color: #5b4038;
+}
+
+.site-footer p {
+    margin: 4px 0;
 }
 
 .top-title {
@@ -441,4 +468,24 @@ th {
     margin: 10px 0 2px;
     color: #6f4e37;
     font-size: 14px;
+}
+/* --- ボタンのアニメーション（共通） --- */
+.btn-pay, .btn-go-checkout, .btn-home, .btn-order, .toolbar-btn {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+}
+.btn-pay:hover, .btn-go-checkout:hover, .btn-home:hover, .btn-order:hover, .toolbar-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(74, 44, 24, 0.22);
+}
+.btn-pay:active, .btn-go-checkout:active, .btn-home:active, .btn-order:active, .toolbar-btn:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 3px 8px rgba(74, 44, 24, 0.18);
+}
+@media (prefers-reduced-motion: reduce) {
+    .btn-pay, .btn-go-checkout, .btn-home, .btn-order, .toolbar-btn {
+        transition: none;
+    }
+    .btn-pay:hover, .btn-go-checkout:hover, .btn-home:hover, .btn-order:hover, .toolbar-btn:hover {
+        transform: none;
+    }
 }

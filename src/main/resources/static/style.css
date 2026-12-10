@@ -5,8 +5,12 @@
 
 /* --- 全体 --- */
 body {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Maru Gothic Pro', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo', sans-serif;
     background-color: #faf6f0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
     color: #5b4038;
     margin: 0;
     padding: 0;
@@ -24,6 +28,16 @@ body {
     color: #5b4038;
     font-size: 14px;
     line-height: 1.8;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
 }
 
 /* --- ヘッダー --- */
@@ -63,6 +77,11 @@ footer {
     font-size: 13px;
     margin-top: 60px;
     background-color: #5b4038;
+    flex: none;
+}
+
+footer p {
+    margin: 4px 0;
 }
 
 /* --- 共通ボタン --- */
@@ -78,12 +97,23 @@ footer {
     border: none;
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(217, 107, 135, 0.25);
-    transition: none !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
 }
 
 .button:hover {
-    background-color: #d96b87 !important;
-    transform: none !important;
+    background-color: #c94b68 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(217, 107, 135, 0.35);
+}
+
+.button:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 3px 8px rgba(217, 107, 135, 0.25);
+}
+
+.button:focus-visible {
+    outline: 3px solid rgba(217, 107, 135, 0.45);
+    outline-offset: 2px;
 }
 
 /* ==========================================
@@ -422,4 +452,23 @@ footer {
 .button-group {
     text-align: center;
     margin-top: 35px;
+}
+
+/* --- ボタンのアニメーション（共通） --- */
+.qty-btn, .avatar-action, .toolbar-btn, .close-button {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+}
+.qty-btn:hover, .avatar-action:hover, .toolbar-btn:hover, .close-button:hover {
+    transform: translateY(-2px);
+}
+.qty-btn:active, .avatar-action:active, .toolbar-btn:active, .close-button:active {
+    transform: translateY(0) scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+    .button, .qty-btn, .avatar-action, .toolbar-btn, .close-button {
+        transition: none;
+    }
+    .button:hover, .qty-btn:hover, .avatar-action:hover, .toolbar-btn:hover, .close-button:hover {
+        transform: none;
+    }
 }
