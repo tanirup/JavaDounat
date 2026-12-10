@@ -1,13 +1,14 @@
-# 食品ECサイト Webアプリケーション (Java / Spring Boot)
+# DONUT CAFE（JavaDounat）Webアプリケーション (Java / Spring Boot)
 
-チーム開発用の Spring Boot Webアプリケーション・プロジェクトです。
+ドーナツ専門店「DONUT CAFE」の Webアプリケーション・プロジェクトです。
+商品の閲覧・カート・疑似決済、会員登録、お問い合わせ、管理者向けの在庫・注文管理ができます。
 各自のPCに `git clone` して実行することで、すぐに開発を開始できます。
 
 ---
 
 ## 🛠️ 開発環境（動作前提）
 
-- **Java**: JDK 17 以上
+- **Java**: JDK 21
 - **IDE**: Visual Studio Code (推奨)
 - **ビルドツール**: Maven (プロジェクト同梱のWrapperを使用)
 - **データベース**: H2 Database (ファイル保存 / `./data/donutdb`)
@@ -15,16 +16,35 @@
 
 ---
 
+## ✨ 主な機能
+
+- **商品一覧・商品詳細**: アレルギー表示、数量選択（在庫・上限チェック付き）
+- **カート・疑似決済**: カート → 決済 → 注文完了。在庫は決済確定時に減ります
+- 決済画面（`/checkout`）はログイン必須です。未ログインで進むとログイン画面へ移動し、ログイン後はカートを保持したまま決済画面に戻ります
+- **会員機能**: 新規登録（`/register`）・ログイン・ログアウト、プロフィール編集、アバター画像（アップロード・回転・切り抜き調整）
+- **お問い合わせフォーム**: ヘッダーの「お問い合わせ」またはホーム画面の「お問い合わせ」ボタンから `/contact` を開き、送信すると完了画面に進みます
+- **管理者機能**: `/admin/login` からログインし、ダッシュボード・注文履歴・発注履歴・在庫管理（在庫アラートと発注）が使えます
+
+### UIの特徴
+
+- ホーム画面の上部では商品画像が横に流れ続けます（無限ループ）
+- 左上の「DONUT CAFE 🍩」ロゴをクリックするとホーム画面に戻ります
+- ヘッダーのボタンは、ホバーでピンクに変わり、文字のまわりを光の線が囲むアニメーションが出ます
+- ボタン全般に、ホバーで少し浮き上がりクリックで沈むアニメーションがあります
+- フォントは丸ゴシック系の柔らかい書体で統一し、フッターは全画面で同じ表示（画面下部・固定なし）に統一しています
+
+---
+
 ## 🧩 推奨VSCode拡張機能
 
 クローン後、VSCodeの拡張機能タブ（`Ctrl+Shift+X` / `Cmd+Shift+X`）から以下の拡張機能をインストールしてください。
 
-1. **Extension Pack for Java** (Microsoft公式) 【必須】
-   - Javaのビルド・実行・コード補完・デバッグ機能
-2. **Spring Boot Extension Pack** (Microsoft公式) 【必須】
-   - Spring Bootプロジェクトの認識・ワンクリック起動・設定ファイルの補完
-3. **GitLens — Git supercharged** 【推奨】
-   - コードの変更履歴や誰が書いたかが一目で判別できるツール
+1. **Extension Pack for Java** (Microsoft公式)
+- Javaのビルド・実行・コード補完・デバッグ機能
+2. **Spring Boot Extension Pack** (Microsoft公式)
+- Spring Bootプロジェクトの認識・ワンクリック起動・設定ファイルの補完
+3. **GitLens — Git supercharged**
+- コードの変更履歴や誰が書いたかが一目で判別できるツール
 
 ---
 
@@ -34,12 +54,12 @@
 ターミナルで以下のコマンドを実行し、プロジェクトをダウンロードします。
 
 ```bash
-git clone https://github.com/RX80PR/Java.git
-cd Java
+git clone https://github.com/tanirup/JavaDounat.git
+cd JavaDounat
 ```
 
 ### 2. VSCodeでプロジェクトを開く
-VSCodeを起動し、ダウンロードした `Java` フォルダ（`pom.xml` がある階層）を開きます。
+VSCodeを起動し、ダウンロードした `JavaDounat` フォルダ（`pom.xml` がある階層）を開きます。
 
 > **注意:** 初回起動時はVSCodeのJava拡張機能がライブラリを自動ダウンロードするため、画面左下のビルド完了まで数秒〜数十秒待ってください。
 
@@ -48,17 +68,61 @@ VSCodeを起動し、ダウンロードした `Java` フォルダ（`pom.xml` �
 ## ▷ アプリケーションの起動方法
 
 1. `src/main/java/com/example/demo/DemoApplication.java` を開きます。
+- `target` フォルダ内の `DemoApplication.class` はコンパイル後のファイルなので、そちらからは起動しません。必ず `src` 側の `.java` を開いてください。
 2. コード内の `main` メソッド上に出る **[▷ Run]** をクリック（または `F5` キー）して起動します。
 3. ターミナルに `Started DemoApplication` と表示されたら起動成功です。
+
+コマンドラインから起動する場合は、プロジェクトのフォルダで次を実行します。
+
+```bash
+./mvnw spring-boot:run
+```
 
 ---
 
 ## 🌐 アクセス先（URL）
 
-- **Webサイト（メイン画面）**: 
-  [http://localhost:8080](http://localhost:8080)
-- **H2 データベース管理画面 (H2 Console)**: 
-  [http://localhost:8080/h2-console](http://localhost:8080/h2-console)
+- **Webサイト（メイン画面）**:
+[http://localhost:8080](http://localhost:8080)
+- **お問い合わせフォーム**:
+[http://localhost:8080/contact](http://localhost:8080/contact)
+- **管理者ログイン**:
+[http://localhost:8080/admin/login](http://localhost:8080/admin/login)
+- **H2 データベース管理画面 (H2 Console)**:
+[http://localhost:8080/h2-console](http://localhost:8080/h2-console)
+
+---
+
+## 🔑 管理者ログインについて
+
+管理者ログインは、データベースではなく **ファイル** で管理します。
+
+- **ファイル**: `data/admin-users.txt`
+- **形式**: 1行に1人、`ユーザーID,パスワード`（`#` で始まる行と空行は無視されます）
+- **登録・削除**: 行を追加すると登録、行を削除すると削除になります。再起動は不要で、次回のログインから反映されます
+- **初期ユーザー**: `admin` / `donut123`（ファイルが無い場合はこの内容で自動作成されます）
+
+```
+# 管理者ユーザー一覧（1行に1人: ユーザーID,パスワード）
+admin,donut123
+```
+
+登録されていないID・パスワードではログインできません。
+
+---
+
+## ⬆️ 変更を GitHub の main に反映する方法
+
+プロジェクトフォルダ内の **`push-to-github.bat`** をダブルクリックすると、次の処理が自動で行われ、このフォルダの内容が `tanirup/JavaDounat` の `main` に反映されます。
+
+1. GitHub から最新の `main` を取得（clone）
+2. このフォルダのファイルを上書きコピー
+3. コミットして `main` へ push
+
+> **注意:**
+> - 実行前に、VSCodeで起動中のアプリは停止してください。起動したままだとDBファイル（`data/donutdb.mv.db`）がロックされ、コピーで止まります。
+> - 初回は GitHub のログイン画面が出ることがあります。
+> - README など1ファイルだけの変更でも、同じ手順でそのまま `main` に上がります。
 
 ---
 
@@ -69,17 +133,15 @@ VSCodeを起動し、ダウンロードした `Java` フォルダ（`pom.xml` �
 ### 1. H2 Console にログインする
 1. アプリ（`DemoApplication.java`）を起動した状態で、ブラウザで [http://localhost:8080/h2-console](http://localhost:8080/h2-console) にアクセスします。
 2. ログイン画面が表示されたら、以下の通り入力・確認して **[Connect]** ボタンを押します：
-   - **Saved Settings**: `Generic H2 (Embedded)`
-   - **Driver Class**: `org.h2.Driver`
-   - **JDBC URL**: `jdbc:h2:file:./data/donutdb`
-   - **User Name**: `sa`
-   - **Password**: *(空欄のまま)*
+- **Saved Settings**: `Generic H2 (Embedded)`
+- **Driver Class**: `org.h2.Driver`
+- **JDBC URL**: `jdbc:h2:file:./data/donutdb`
+- **User Name**: `sa`
+- **Password**: *(空欄のまま)*
 
 ### 2. テーブルとデータの中身を確認する
 - **テーブル一覧の確認**:
-  ログイン成功後、画面左側のサイドバーに `USERS`, `ITEMS`, `CATEGORIES` などのテーブル一覧が表示されます。
+ログイン成功後、画面左側のサイドバーに `USERS`, `ITEMS`, `CATEGORIES` などのテーブル一覧が表示されます。
 - **データ（中身）の表示**:
-  左側のテーブル名（例: `ITEMS`）をクリックすると、中央のSQL入力エリアに `SELECT * FROM ITEMS;` と自動入力されます。
-  上部の **[Run]** ボタンを押すと、画面下部にデータの一覧（商品名、価格、在庫数など）が表示されます。
-
----
+左側のテーブル名（例: `ITEMS`）をクリックすると、中央のSQL入力エリアに `SELECT * FROM ITEMS;` と自動入力されます。
+上部の **[Run]** ボタンを押すと、画面下部にデータの一覧（商品名、価格、在庫数など）が表示されます。

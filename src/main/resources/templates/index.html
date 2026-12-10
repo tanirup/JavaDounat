@@ -7,7 +7,7 @@
   <link rel="stylesheet" th:href="@{/style.css}">
   <style>
     body {
-      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Hiragino Maru Gothic Pro', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo', sans-serif;
       background-color: #faf6f0;
       color: #5b4038;
       margin: 0;
@@ -27,17 +27,61 @@
       border: none;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(217, 107, 135, 0.25);
-      transition: none !important;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
     }
     .button:hover {
-      background-color: #d96b87 !important;
+      background-color: #c94b68 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(217, 107, 135, 0.35);
+    }
+    .button:active {
+      transform: translateY(0) scale(0.97);
     }
 
     .hero {
-      background: linear-gradient(rgba(91, 64, 56, 0.35), rgba(91, 64, 56, 0.35)), url('https://placehold.co/1200x550/E8D5C8/5B4038?text=Fresh+Handmade+Donuts') center/cover no-repeat;
+      position: relative;
+      overflow: hidden;
+      background-color: #e8d5c8;
       text-align: center;
-      padding: 120px 20px;
       color: white;
+    }
+    .hero-marquee {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .hero-marquee-track {
+      display: flex;
+      height: 100%;
+      width: max-content;
+      animation: marquee-scroll 36s linear infinite;
+    }
+    .hero-marquee-track img {
+      height: 100%;
+      width: 360px;
+      object-fit: cover;
+      display: block;
+      flex: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(91, 64, 56, 0.45), rgba(91, 64, 56, 0.30));
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 120px 20px;
+    }
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-marquee-track { animation: none; }
     }
     .hero h2 {
       font-size: 40px;
@@ -90,9 +134,31 @@
   <main>
     <p th:replace="~{fragments/session-notice :: notice}"></p>
     <section class="hero">
-      <h2>手作りドーナツの専門店</h2>
-      <p>サクッとふんわり、素材にこだわった優しい甘さをお届けします。</p>
-      <a th:href="@{/items}" class="button">商品を見る</a>
+      <div class="hero-marquee" aria-hidden="true">
+        <div class="hero-marquee-track">
+          <img src="/images/strawberry_glazed_donut.png" alt="">
+          <img src="/images/chocolate_glazed_donut.png" alt="">
+          <img src="/images/old_fashioned_donut.png" alt="">
+          <img src="/images/matcha_glazed_donut.png" alt="">
+          <img src="/images/caramel_custard_donut.png" alt="">
+          <img src="/images/sugar_glazed_bomboloni.png" alt="">
+          <img src="/images/honey_glazed_donut.png" alt="">
+          <img src="/images/caramel_sugar_donut.png" alt="">
+          <img src="/images/strawberry_glazed_donut.png" alt="" aria-hidden="true">
+          <img src="/images/chocolate_glazed_donut.png" alt="" aria-hidden="true">
+          <img src="/images/old_fashioned_donut.png" alt="" aria-hidden="true">
+          <img src="/images/matcha_glazed_donut.png" alt="" aria-hidden="true">
+          <img src="/images/caramel_custard_donut.png" alt="" aria-hidden="true">
+          <img src="/images/sugar_glazed_bomboloni.png" alt="" aria-hidden="true">
+          <img src="/images/honey_glazed_donut.png" alt="" aria-hidden="true">
+          <img src="/images/caramel_sugar_donut.png" alt="" aria-hidden="true">
+        </div>
+      </div>
+      <div class="hero-content">
+        <h2>手作りドーナツの専門店</h2>
+        <p>サクッとふんわり、素材にこだわった優しい甘さをお届けします。</p>
+        <a th:href="@{/items}" class="button">商品を見る</a>
+      </div>
     </section>
 
     <div class="home-container">
@@ -102,7 +168,7 @@
       </section>
 
       <section id="contact" class="home-card">
-        <h2>お問い合わせ</h2>
+        <h2><a th:href="@{/contact}" href="/contact" class="button" style="font-size: 20px; padding: 14px 34px;">お問い合わせ</a></h2>
         <p>ご質問やご予約などについては、お気軽にお電話またはメールにてお問い合わせください。<br><strong>TEL: 03-XXXX-XXXX</strong>（受付時間 10:00〜18:00）</p>
       </section>
     </div>
