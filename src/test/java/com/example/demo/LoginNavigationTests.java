@@ -47,7 +47,8 @@ class LoginNavigationTests {
                     .andExpect(content().string(containsString("href=\"/\"")))
                     .andExpect(content().string(containsString("href=\"/items\"")))
                     .andExpect(content().string(containsString("href=\"/cart\"")))
-                    .andExpect(content().string(containsString("href=\"/contact\"")))
+                    .andExpect(content().string(containsString("href=\"/#about\"")))
+                    .andExpect(content().string(containsString("href=\"/#contact\"")))
                     .andExpect(content().string(containsString("href=\"/style.css\"")))
                     .andExpect(content().string(containsString("href=\"/login.css\"")));
         }

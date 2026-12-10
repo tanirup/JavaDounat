@@ -1,10 +1,13 @@
-/* カートのフッターも他画面と同じ通常フッター（固定しない）。 */
+/* カートのフッターは、スクロール位置に関係なく画面下端へ固定。 */
 .cart-page {
+    --cart-footer-height: 132px;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     min-height: 100dvh;
     box-sizing: border-box;
+    /* 固定フッターに商品や操作ボタンが隠れないよう領域を確保。 */
+    padding-bottom: calc(var(--cart-footer-height) + env(safe-area-inset-bottom, 0px));
 }
 
 .cart-page > .header {
@@ -14,13 +17,6 @@
 .cart-page > main {
     flex: 1;
     min-width: 0;
-}
-
-/* bodyの余白分を相殺して、他画面と同じく画面幅いっぱいのフッターにする。 */
-.cart-page > footer {
-    margin-left: -16px;
-    margin-right: -16px;
-    margin-bottom: -36px;
 }
 
 .cart-success {
@@ -46,3 +42,25 @@
     line-height: 1;
 }
 
+.cart-page > footer {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 90;
+    box-sizing: border-box;
+    height: calc(var(--cart-footer-height) + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    background-color: #5b4038;
+    color: #faf6f0;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.cart-page > footer p {
+    margin: 0;
+}

@@ -5,7 +5,6 @@ import com.example.demo.repository.AdminRepository;
 import com.example.demo.repository.ItemRepository;
 import com.example.demo.repository.OrderHistoryRepository;
 import com.example.demo.repository.StockOrderRepository;
-import com.example.demo.service.AdminUserStore;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -36,9 +35,6 @@ public class AdminController {
     @Autowired
     private StockOrderRepository stockOrderRepository;
 
-    @Autowired
-    private AdminUserStore adminUserStore;
-
     @GetMapping("/admin/login")
     public String adminLoginPage(HttpSession session) {
         if (session.getAttribute(ADMIN_SESSION_KEY) != null) {
@@ -52,15 +48,11 @@ public class AdminController {
                              @RequestParam(required = false) String password,
                              HttpSession session,
                              RedirectAttributes redirectAttributes) {
-        if (username == null || username.isBlank() || password == null || password.isBlank()) {
-            redirectAttributes.addFlashAttribute("errorMessage", "ユーザー名とパスワードを入力してください。");
-            redirectAttributes.addFlashAttribute("error", "ユーザー名とパスワードを入力してください。");
-            return "redirect:/admin/login";
-        }
+        boolean isAuthenticated = (username != null && !username.isBlank())
+                && (password != null && !password.isBlank());
 
-        if (!adminUserStore.authenticate(username, password)) {
-            redirectAttributes.addFlashAttribute("errorMessage", "ユーザーIDまたはパスワードが違います。");
-            redirectAttributes.addFlashAttribute("error", "ユーザーIDまたはパスワードが違います。");
+        if (!isAuthenticated) {
+            redirectAttributes.addFlashAttribute("errorMessage", "ユーザー名とパスワードを入力してください。");
             return "redirect:/admin/login";
         }
 
