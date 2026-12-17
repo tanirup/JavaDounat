@@ -1,5 +1,8 @@
 -- 統合版初期データ（再実行しても重複しないよう、存在しない場合だけ挿入する）
 
+-- 開発時に登録されたテスト商品を既存DBから削除
+DELETE FROM items WHERE LOWER(TRIM(name)) = 'test';
+
 -- 既存DB（settlement側）のプレースホルダ画像を、同梱の実画像へ差し替え
 UPDATE items SET image_url = '/images/strawberry_glazed_donut.png' WHERE name = 'ストロベリー' AND image_url LIKE 'https://placehold.co%';
 UPDATE items SET image_url = '/images/chocolate_glazed_donut.png' WHERE name = 'チョコレート' AND image_url LIKE 'https://placehold.co%';

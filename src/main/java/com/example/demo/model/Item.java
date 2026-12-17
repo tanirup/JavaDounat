@@ -27,7 +27,12 @@ public class Item {
     public Integer getStockQuantity() { return stockQuantity; }
     public Integer getIsRecommended() { return isRecommended; }
     public String getImageUrl() { return imageUrl; }
+    public void setName(String name) { this.name = name; }
+    public void setDescription(String description) { this.description = description; }
+    public void setPrice(Integer price) { this.price = price; }
     public void setStockQuantity(Integer stockQuantity) { this.stockQuantity = stockQuantity; }
+    public void setIsRecommended(Integer isRecommended) { this.isRecommended = isRecommended; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
     public Integer getIsActive() { return isActive; }
     public void setIsActive(Integer isActive) { this.isActive = isActive; }
     /** 顧客側に表示してよい商品か（is_active が 0 のときだけ非公開） */
